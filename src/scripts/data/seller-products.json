@@ -1,0 +1,277 @@
+{
+  "sellers": [
+    {
+      "handle": "gilded-weaves",
+      "name": "Gilded Weaves India",
+      "email": "gilded@kushvi.test",
+      "catalogKey": "vend-1",
+      "products": [
+        {
+          "storefrontId": "prod-1",
+          "title": "Rose Whisper Silk Maxi Dress",
+          "handle": "rose-whisper-silk-maxi-dress",
+          "description": "An elegant, flowy silk maxi dress with delicate spaghetti straps and a tiered skirt. Perfect for summer afternoons and sunset dinners. Sourced directly from Pinterest trends.",
+          "price": 1899,
+          "originalPrice": 2499,
+          "category": "dresses",
+          "tags": ["boho", "pastel", "summer", "maxi", "silk"],
+          "sizes": ["XS", "S", "M", "L"],
+          "colors": [
+            { "name": "Blush", "hex": "#F2A7BB" },
+            { "name": "Ivory", "hex": "#FFFFF0" }
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&auto=format&fit=crop&q=80",
+            "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=800&auto=format&fit=crop&q=80"
+          ],
+          "aiAvatarImage": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&auto=format&fit=crop&q=80",
+          "stockCount": 8,
+          "isFeatured": true,
+          "pinterestInspired": true
+        },
+        {
+          "storefrontId": "prod-3",
+          "title": "Ivory Dream Satin Crop Top",
+          "handle": "ivory-dream-satin-crop-top",
+          "description": "Luxurious heavy-weight satin top with a cowl neckline and crossover tie-back. Effortlessly catches the light, elevating any high-rise denim look.",
+          "price": 999,
+          "originalPrice": 1499,
+          "category": "tops",
+          "tags": ["crop", "satin", "ivory", "chic"],
+          "sizes": ["XS", "S", "M"],
+          "colors": [
+            { "name": "Ivory", "hex": "#FFFFF0" },
+            { "name": "Onyx", "hex": "#2C2C2C" }
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=800&auto=format&fit=crop&q=80",
+            "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&auto=format&fit=crop&q=80"
+          ],
+          "aiAvatarImage": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&auto=format&fit=crop&q=80",
+          "stockCount": 12,
+          "isFeatured": false,
+          "pinterestInspired": true
+        },
+        {
+          "storefrontId": "prod-6",
+          "title": "Olive Garden Classic Blazer",
+          "handle": "olive-garden-classic-blazer",
+          "description": "An oversized double-breasted blazer with structured shoulders and pockets. Styled perfectly for a business-casual Pinterest outfit.",
+          "price": 2899,
+          "originalPrice": 3799,
+          "category": "tops",
+          "tags": ["blazer", "casual", "olive", "outerwear", "autumn"],
+          "sizes": ["S", "M", "L"],
+          "colors": [{ "name": "Olive", "hex": "#808000" }],
+          "images": [
+            "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&auto=format&fit=crop&q=80",
+            "https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=800&auto=format&fit=crop&q=80"
+          ],
+          "aiAvatarImage": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&auto=format&fit=crop&q=80",
+          "stockCount": 5,
+          "isFeatured": false,
+          "pinterestInspired": true
+        },
+        {
+          "storefrontId": "prod-8",
+          "title": "Baroque Pearl Droplet Earrings",
+          "handle": "baroque-pearl-droplet-earrings",
+          "description": "Artisanal gold-plated statement earrings featuring dangling natural freshwater baroque pearls. Highly coveted on Pinterest mood boards.",
+          "price": 499,
+          "originalPrice": 799,
+          "category": "accessories",
+          "tags": ["pearl", "earrings", "jewelry", "baroque", "vintage"],
+          "sizes": ["One Size"],
+          "colors": [{ "name": "Ivory", "hex": "#FFFFF0" }],
+          "images": [
+            "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&auto=format&fit=crop&q=80",
+            "https://images.unsplash.com/photo-1590548784585-645d8b7f3a2a?w=800&auto=format&fit=crop&q=80"
+          ],
+          "aiAvatarImage": null,
+          "stockCount": 20,
+          "isFeatured": false,
+          "pinterestInspired": true
+        },
+        {
+          "storefrontId": "prod-10",
+          "title": "Classic Silk Slip Cami",
+          "handle": "classic-silk-slip-cami",
+          "description": "Feminine cowl neck slip cami top in a buttery cream color. Made from lightweight silk with adjustable back crossing straps.",
+          "price": 899,
+          "originalPrice": 1299,
+          "category": "tops",
+          "tags": ["cami", "tops", "silk", "cream", "chic"],
+          "sizes": ["XS", "S", "M", "L"],
+          "colors": [{ "name": "Ivory", "hex": "#FFFFF0" }],
+          "images": [
+            "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&auto=format&fit=crop&q=80",
+            "https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?w=800&auto=format&fit=crop&q=80"
+          ],
+          "aiAvatarImage": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800&auto=format&fit=crop&q=80",
+          "stockCount": 9,
+          "isFeatured": false,
+          "pinterestInspired": true
+        }
+      ]
+    },
+    {
+      "handle": "pastel-couture",
+      "name": "Pastel Couture Labs",
+      "email": "pastel@kushvi.test",
+      "catalogKey": "vend-2",
+      "products": [
+        {
+          "storefrontId": "prod-2",
+          "title": "Sage Meadows Linen Co-ord",
+          "handle": "sage-meadows-linen-co-ord",
+          "description": "Breathable pure linen two-piece co-ord set featuring a button-down shirt and relaxed-fit trousers. Unbelievably comfortable and chic for casual workspace and brunch.",
+          "price": 2299,
+          "originalPrice": 2999,
+          "category": "co-ords",
+          "tags": ["linen", "co-ord", "pastel", "sage", "summer"],
+          "sizes": ["S", "M", "L", "XL"],
+          "colors": [
+            { "name": "Sage", "hex": "#B8D8D8" },
+            { "name": "Ivory", "hex": "#FFFFF0" }
+          ],
+          "images": [
+            "https://images.unsplash.com/photo-1618244972963-dbee1a7edc95?w=800&auto=format&fit=crop&q=80",
+            "https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?w=800&auto=format&fit=crop&q=80"
+          ],
+          "aiAvatarImage": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&auto=format&fit=crop&q=80",
+          "stockCount": 4,
+          "isFeatured": true,
+          "pinterestInspired": true
+        },
+        {
+          "storefrontId": "prod-5",
+          "title": "Lavender Haze Georgette Anarkali",
+          "handle": "lavender-haze-georgette-anarkali",
+          "description": "Stunning georgette Anarkali suit set with heavy embroidery on the yoke and a matching organza dupatta. Ideal for festivals and pre-wedding events.",
+          "price": 3499,
+          "originalPrice": 4999,
+          "category": "ethnic",
+          "tags": ["ethnic", "anarkali", "lavender", "embroidery", "festive"],
+          "sizes": ["S", "M", "L", "XL"],
+          "colors": [{ "name": "Lavender", "hex": "#E6E6FA" }],
+          "images": [
+            "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=800&auto=format&fit=crop&q=80",
+            "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=800&auto=format&fit=crop&q=80"
+          ],
+          "aiAvatarImage": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&auto=format&fit=crop&q=80",
+          "stockCount": 15,
+          "isFeatured": true,
+          "pinterestInspired": true
+        },
+        {
+          "storefrontId": "prod-9",
+          "title": "Cotton Candy Linen Shorts",
+          "handle": "cotton-candy-linen-shorts",
+          "description": "Relaxed high-waisted shorts in a beautiful pastel rose hue. Features side pockets and a comfy soft gathered elastic waistband.",
+          "price": 1199,
+          "originalPrice": 1699,
+          "category": "bottoms",
+          "tags": ["linen", "shorts", "pink", "pastel", "summer"],
+          "sizes": ["S", "M", "L"],
+          "colors": [{ "name": "Blush", "hex": "#F2A7BB" }],
+          "images": [
+            "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=800&auto=format&fit=crop&q=80",
+            "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&auto=format&fit=crop&q=80"
+          ],
+          "aiAvatarImage": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&auto=format&fit=crop&q=80",
+          "stockCount": 6,
+          "isFeatured": false,
+          "pinterestInspired": false
+        },
+        {
+          "storefrontId": "prod-12",
+          "title": "Gilded Petal Claw Clip",
+          "handle": "gilded-petal-claw-clip",
+          "description": "Heavy-duty metal hair claw clip in a glossy rose gold flower design. Instantly styles your daily messy-bun in aesthetic perfection.",
+          "price": 349,
+          "originalPrice": 599,
+          "category": "accessories",
+          "tags": ["claw", "clip", "hair", "accessories", "rose-gold"],
+          "sizes": ["One Size"],
+          "colors": [{ "name": "Blush", "hex": "#F2A7BB" }],
+          "images": [
+            "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&auto=format&fit=crop&q=80",
+            "https://images.unsplash.com/photo-1590548784585-645d8b7f3a2a?w=800&auto=format&fit=crop&q=80"
+          ],
+          "aiAvatarImage": null,
+          "stockCount": 25,
+          "isFeatured": true,
+          "pinterestInspired": true
+        }
+      ]
+    },
+    {
+      "handle": "ivory-loom",
+      "name": "Ivory Loom Studio",
+      "email": "ivory@kushvi.test",
+      "catalogKey": "vend-3",
+      "products": [
+        {
+          "storefrontId": "prod-4",
+          "title": "Peach Sorbet Tiered Skirt",
+          "handle": "peach-sorbet-tiered-skirt",
+          "description": "Flowy, high-waisted cotton tiered midi skirt with a soft elasticated waistband. Adds a whimsical, feminine touch to your day wear.",
+          "price": 1499,
+          "originalPrice": 1999,
+          "category": "bottoms",
+          "tags": ["skirt", "tiered", "pastel", "cotton", "boho"],
+          "sizes": ["S", "M", "L", "XL"],
+          "colors": [{ "name": "Blush", "hex": "#F2A7BB" }],
+          "images": [
+            "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=800&auto=format&fit=crop&q=80",
+            "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&auto=format&fit=crop&q=80"
+          ],
+          "aiAvatarImage": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800&auto=format&fit=crop&q=80",
+          "stockCount": 2,
+          "isFeatured": true,
+          "pinterestInspired": false
+        },
+        {
+          "storefrontId": "prod-7",
+          "title": "Onyx Nights Side Slit Slip Dress",
+          "handle": "onyx-nights-side-slit-slip-dress",
+          "description": "A premium bias-cut black slip dress made from heavy silk satin, featuring a cowl neckline and an adjustable thigh-high slit.",
+          "price": 1999,
+          "originalPrice": 2799,
+          "category": "dresses",
+          "tags": ["black", "dress", "satin", "slip", "night"],
+          "sizes": ["XS", "S", "M", "L"],
+          "colors": [{ "name": "Onyx", "hex": "#2C2C2C" }],
+          "images": [
+            "https://images.unsplash.com/photo-1596783074918-c84cb06531ca?w=800&auto=format&fit=crop&q=80",
+            "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&auto=format&fit=crop&q=80"
+          ],
+          "aiAvatarImage": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=800&auto=format&fit=crop&q=80",
+          "stockCount": 3,
+          "isFeatured": true,
+          "pinterestInspired": false
+        },
+        {
+          "storefrontId": "prod-11",
+          "title": "Desert Sands Linen Wide-Leg Pants",
+          "handle": "desert-sands-linen-wide-leg-pants",
+          "description": "Elegant, high-waisted linen wide-leg pants with a relaxed silhouette. A standard base layer for clean Pinterest fashion lookbooks.",
+          "price": 1799,
+          "originalPrice": 2499,
+          "category": "bottoms",
+          "tags": ["pants", "linen", "wide-leg", "beige", "minimalist"],
+          "sizes": ["S", "M", "L", "XL"],
+          "colors": [{ "name": "Ivory", "hex": "#FFFFF0" }],
+          "images": [
+            "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&auto=format&fit=crop&q=80",
+            "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=800&auto=format&fit=crop&q=80"
+          ],
+          "aiAvatarImage": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=800&auto=format&fit=crop&q=80",
+          "stockCount": 3,
+          "isFeatured": false,
+          "pinterestInspired": true
+        }
+      ]
+    }
+  ]
+}
