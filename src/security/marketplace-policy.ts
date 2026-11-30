@@ -264,6 +264,7 @@ export const API_ACCESS: ApiAccessRule[] = [
   { id: "vendor-category-write", methods: ["POST"], matcher: "/vendors/categories", actor: "vendor" },
   { id: "vendor-orders", methods: ["GET"], matcher: "/vendors/orders", actor: "vendor" },
   { id: "vendor-earnings", methods: ["GET"], matcher: "/vendors/earnings", actor: "vendor" },
+  { id: "vendor-leaderboard", methods: ["GET"], matcher: "/vendors/leaderboard", actor: "vendor" },
   { id: "vendor-reviews", methods: ["GET"], matcher: "/vendors/reviews", actor: "vendor" },
   { id: "vendor-review-reject", methods: ["POST"], matcher: "/vendors/reviews/:id/reject", actor: "vendor" },
   { id: "admin-marketplace", methods: ["GET", "POST"], matcher: "/admin/marketplace/*", actor: "user" },

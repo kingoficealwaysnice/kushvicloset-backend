@@ -111,6 +111,47 @@ function shippingShares(groups: Map<string, StaticSaleItem[]>, shippingFee: numb
   return shares
 }
 
+async function reduceOrderedStock(
+  scope: { resolve: (key: string) => any },
+  productId: string,
+  sku: string | null | undefined,
+  quantity: number
+) {
+  if (quantity <= 0) return
+  const query = scope.resolve(ContainerRegistrationKeys.QUERY)
+  const inventory = scope.resolve(Modules.INVENTORY)
+  const productModule = scope.resolve(Modules.PRODUCT)
+
+  if (sku) {
+    const { data } = await query.graph({
+      entity: "inventory_item",
+      fields: ["id", "location_levels.location_id", "location_levels.stocked_quantity"],
+      filters: { sku },
+    })
+    const item = data?.[0]
+    const level = item?.location_levels?.[0]
+    if (item?.id && level?.location_id) {
+      const current = Number(level.stocked_quantity) || 0
+      const next = Math.max(0, current - quantity)
+      if (next !== current) {
+        await inventory.adjustInventory(item.id, level.location_id, next - current)
+      }
+    }
+  }
+
+  const { data: products } = await query.graph({
+    entity: "product",
+    fields: ["id", "metadata"],
+    filters: { id: productId },
+  })
+  const metadata = { ...(products?.[0]?.metadata || {}) }
+  const currentStock = Number(metadata.stock_count)
+  if (Number.isFinite(currentStock)) {
+    metadata.stock_count = Math.max(0, currentStock - quantity)
+    await productModule.updateProducts(productId, { metadata })
+  }
+}
+
 function addressNames(name: string) {
   const parts = name.trim().split(/\s+/).filter(Boolean)
   const first = parts[0] || "Customer"
@@ -291,6 +332,13 @@ export async function recordStaticVendorSale(
     })
     if (lines.length) {
       await ledgerService.createLedgerEntries(lines)
+    }
+
+    for (const item of items) {
+      const product = productById.get(item.product_id)
+      if (!product) continue
+      const variant = chooseVariant(product, item.size, item.color)
+      await reduceOrderedStock(scope, product.id, variant.sku, item.quantity)
     }
 
     sellers.push({
