@@ -247,7 +247,7 @@ export function ledgerLinesForSale(input: {
 
 export type ApiAccessRule = {
   id: string
-  methods: string[]
+  methods: ("GET" | "POST")[]
   matcher: string
   actor: "vendor" | "user" | "public" | "store"
   allowUnregistered?: boolean

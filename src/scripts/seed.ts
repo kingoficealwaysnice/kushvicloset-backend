@@ -581,5 +581,5 @@ export default async function seedDemoData({ container }: ExecArgs) {
   }
   logger.info(`India region id: ${region.id}`)
 
-  await seedLocalAccounts({ container })
+  await seedLocalAccounts({ container, args: [] })
 }

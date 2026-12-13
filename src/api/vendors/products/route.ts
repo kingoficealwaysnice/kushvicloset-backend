@@ -26,9 +26,9 @@ export const GET = async (
 ) => {
   const admin = await requireVendorAdmin(req)
   scopeVendor(admin.vendor.id, req.query.vendor_id)
-  const productIds = (admin.vendor.products || [])
-    .map((product: { id?: string }) => product?.id)
-    .filter(Boolean)
+  const productIds = (admin.vendor.products || []).flatMap((product) =>
+    product?.id ? [product.id] : []
+  )
 
   if (!productIds.length) {
     res.json({ products: [] })
@@ -42,8 +42,9 @@ export const GET = async (
     filters: { id: productIds },
   })
 
+  const existingProducts = products.flatMap((product) => product ? [product] : [])
   res.json({
-    products: filterOwned(products, productIds).map((product) => presentVendorProduct(product)),
+    products: filterOwned(existingProducts, productIds).map((product) => presentVendorProduct(product)),
   })
 }
 

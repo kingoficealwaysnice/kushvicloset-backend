@@ -7,7 +7,7 @@ export const GET = async (req: AuthenticatedMedusaRequest, res: MedusaResponse) 
   const admin = await requireVendorAdmin(req)
   const productId = req.params.id
   const owned = (admin.vendor.products || []).some(
-    (product: { id?: string }) => product?.id === productId
+    (product) => product?.id === productId
   )
   if (!owned) {
     throw new MedusaError(MedusaError.Types.NOT_FOUND, "Product was not found")

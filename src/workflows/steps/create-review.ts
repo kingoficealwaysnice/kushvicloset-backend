@@ -45,8 +45,8 @@ export const createReviewStep = createStep(
       vendor_id: input.vendor_id,
       first_name: input.first_name,
       last_name: input.last_name,
-      images: input.images || [],
-      polls: input.polls || [],
+      images: { items: input.images || [] },
+      polls: { items: input.polls || [] },
       status: "approved",
     })
 

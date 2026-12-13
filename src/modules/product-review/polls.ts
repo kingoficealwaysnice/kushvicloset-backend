@@ -49,14 +49,21 @@ export function pollsForHandle(handle?: string | null) {
 
 export type StoredPoll = ReviewPoll & { score: number }
 
+function storedArray(value: unknown): unknown[] {
+  if (Array.isArray(value)) return value
+  if (!value || typeof value !== "object") return []
+  const items = (value as Record<string, unknown>).items
+  return Array.isArray(items) ? items : []
+}
+
 export function reviewImages(value: unknown) {
-  if (!Array.isArray(value)) return []
-  return value.filter((item): item is string => typeof item === "string" && item.startsWith("https://res.cloudinary.com/")).slice(0, 3)
+  return storedArray(value)
+    .filter((item): item is string => typeof item === "string" && item.startsWith("https://res.cloudinary.com/"))
+    .slice(0, 3)
 }
 
 export function storedPolls(value: unknown): StoredPoll[] {
-  if (!Array.isArray(value)) return []
-  return value.flatMap((item) => {
+  return storedArray(value).flatMap((item) => {
     if (!item || typeof item !== "object") return []
     const row = item as { key?: unknown; label?: unknown; score?: unknown }
     const score = Number(row.score)

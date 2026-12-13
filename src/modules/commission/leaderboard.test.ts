@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
-import { rankVendors } from "./leaderboard.ts"
+import { rankVendors } from "./leaderboard"
 
 describe("vendor benefit leaderboard", () => {
   it("ranks boutiques by platform commission and ignores reversed sales", () => {

@@ -4,6 +4,7 @@ import {
   markPaymentCollectionAsPaid,
 } from "@medusajs/medusa/core-flows"
 import { ContainerRegistrationKeys, MedusaError, Modules } from "@medusajs/framework/utils"
+import type { MedusaContainer } from "@medusajs/framework/types"
 import { COMMISSION_MODULE } from "../../../../modules/commission"
 import CommissionModuleService from "../../../../modules/commission/service"
 import { calculateCommission } from "../../../../modules/commission/calculate"
@@ -112,7 +113,7 @@ function shippingShares(groups: Map<string, StaticSaleItem[]>, shippingFee: numb
 }
 
 async function reduceOrderedStock(
-  scope: { resolve: (key: string) => any },
+  scope: MedusaContainer,
   productId: string,
   sku: string | null | undefined,
   quantity: number
@@ -160,7 +161,7 @@ function addressNames(name: string) {
 }
 
 export async function recordStaticVendorSale(
-  scope: { resolve: (key: string) => any },
+  scope: MedusaContainer,
   input: StaticSaleInput
 ): Promise<{ replay: boolean; sellers: SellerCalculation[] }> {
   const commissionService: CommissionModuleService = scope.resolve(COMMISSION_MODULE)
@@ -384,7 +385,7 @@ function paymentMetadata(input: {
 }
 
 async function captureRecordedPayment(
-  scope: { resolve: (key: string) => any },
+  scope: MedusaContainer,
   input: {
     orderId: string
     amount: number
@@ -402,45 +403,35 @@ async function captureRecordedPayment(
       "payment_collections.id",
       "payment_collections.status",
       "payment_collections.payments.id",
-      "payment_collections.payments.data",
     ],
     filters: { id: input.orderId },
   })
   const order = data?.[0]
-  const existing = (order?.payment_collections || []).find((collection: { status?: string }) =>
-    collection.status === "captured" || collection.status === "completed"
+  const existing = (order?.payment_collections || []).find((collection) =>
+    collection?.status === "completed"
   )
-  let payment = existing?.payments?.[0]
+  let paymentId = existing?.payments?.find((payment) => payment?.id)?.id
   if (!existing) {
     const created = await createOrderPaymentCollectionWorkflow(scope).run({
       input: { order_id: input.orderId, amount: input.amount },
     })
     const collection = Array.isArray(created.result) ? created.result[0] : created.result
+    if (!collection?.id) {
+      throw new MedusaError(MedusaError.Types.UNEXPECTED_STATE, "Payment collection could not be created")
+    }
     const paid = await markPaymentCollectionAsPaid(scope).run({
       input: {
         order_id: input.orderId,
         payment_collection_id: collection.id,
       },
     })
-    payment = paid.result
+    paymentId = paid.result?.id
   }
-  if (!payment?.id) return null
-  const paymentModule = scope.resolve(Modules.PAYMENT)
-  await paymentModule.updatePayment({
-    id: payment.id,
-    data: {
-      ...(payment.data || {}),
-      razorpay_payment_id: input.paymentId,
-      razorpay_order_id: input.razorpayOrderId,
-      parent_order_id: input.parentOrderId,
-      vendor_id: input.vendorId,
-    },
-  })
-  return payment.id as string
+  return paymentId || null
 }
 
 async function repairRecordedSale(
-  scope: { resolve: (key: string) => any },
+  scope: MedusaContainer,
   input: StaticSaleInput,
   existing: Array<{
     vendor_id: string
@@ -492,13 +483,13 @@ async function repairRecordedSale(
     if (!order) continue
     for (const item of items) {
       const product = productById.get(item.product_id)
-      const line = (order.items || []).find((row: { product_id?: string }) => row.product_id === item.product_id)
+      const line = (order.items || []).find((row) => row?.product_id === item.product_id)
       if (!product || !line?.id) continue
       const variant = chooseVariant(product, item.size, item.color)
       await orderModule.updateOrderLineItems(line.id, {
         variant_id: variant.id,
-        variant_sku: variant.sku || null,
-        variant_title: variant.title || null,
+        variant_sku: variant.sku || undefined,
+        variant_title: variant.title || undefined,
         variant_option_values: variant.optionValues,
       })
     }

@@ -21,16 +21,16 @@ export const GET = async (
 ) => {
   const admin = await requireVendorAdmin(req)
   scopeVendor(admin.vendor.id, req.query.vendor_id)
-  const orderIds = (admin.vendor.orders || [])
-    .map((order: { id?: string }) => order?.id)
-    .filter(Boolean)
+  const orderIds = (admin.vendor.orders || []).flatMap((order) =>
+    order?.id ? [order.id] : []
+  )
 
   if (!orderIds.length) {
     res.json({ orders: [] })
     return
   }
 
-  const { result: orders } = await getOrdersListWorkflow(req.scope).run({
+  const { result: orderResult } = await getOrdersListWorkflow(req.scope).run({
     input: {
       fields: [
         "id",
@@ -50,5 +50,6 @@ export const GET = async (
     },
   })
 
-  res.json({ orders: filterOwned(orders || [], orderIds) })
+  const orders = Array.isArray(orderResult) ? orderResult : orderResult.rows
+  res.json({ orders: filterOwned(orders, orderIds) })
 }
