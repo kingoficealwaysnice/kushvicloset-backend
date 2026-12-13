@@ -18,9 +18,9 @@ services:
       - key: STORE_CORS
         value: https://kushvi-closet.in,https://seller.kushvi-closet.in
       - key: ADMIN_CORS
-        value: https://api.kushvi-closet.in
+        value: https://admin.kushvi-closet.in,https://api.kushvi-closet.in
       - key: AUTH_CORS
-        value: https://kushvi-closet.in,https://seller.kushvi-closet.in,https://api.kushvi-closet.in
+        value: https://kushvi-closet.in,https://seller.kushvi-closet.in,https://api.kushvi-closet.in,https://admin.kushvi-closet.in
       - key: STOREFRONT_URL
         value: https://kushvi-closet.in
       - key: RESEND_API_KEY
