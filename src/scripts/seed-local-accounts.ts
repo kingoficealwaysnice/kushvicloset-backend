@@ -107,6 +107,10 @@ async function registerPassword(auth: AuthService, email: string, password: stri
 }
 
 export default async function seedLocalAccounts({ container }: ExecArgs): Promise<SeededLogin[]> {
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("Local seed accounts must not be created in production.")
+  }
+
   const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
   const auth = container.resolve(Modules.AUTH) as AuthService
   const userModule = container.resolve(Modules.USER)

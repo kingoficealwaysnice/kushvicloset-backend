@@ -581,5 +581,9 @@ export default async function seedDemoData({ container }: ExecArgs) {
   }
   logger.info(`India region id: ${region.id}`)
 
-  await seedLocalAccounts({ container, args: [] })
+  if (process.env.NODE_ENV === "production") {
+    logger.info("Skipping local-only portal accounts in production.")
+  } else {
+    await seedLocalAccounts({ container, args: [] })
+  }
 }
