@@ -13,6 +13,33 @@ const authProviders: {
   },
 ]
 
+const resendApiKey = (process.env.RESEND_API_KEY || "").trim()
+const resendFromEmail = (process.env.RESEND_FROM_EMAIL || "").trim()
+if (Boolean(resendApiKey) !== Boolean(resendFromEmail)) {
+  throw new Error("Set both RESEND_API_KEY and RESEND_FROM_EMAIL to enable Resend")
+}
+
+const notificationProviders = [
+  {
+    resolve: "@medusajs/notification-local",
+    id: "local",
+    options: { channels: ["feed"] },
+  },
+  ...(resendApiKey && resendFromEmail
+    ? [
+        {
+          resolve: "./src/modules/resend-notification",
+          id: "resend",
+          options: {
+            apiKey: resendApiKey,
+            from: resendFromEmail,
+            channels: ["email"],
+          },
+        },
+      ]
+    : []),
+]
+
 const razorpayKeyId = (process.env.RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_TEST || "").trim()
 const razorpayKeySecret = (process.env.RAZORPAY_KEY_SECRET || process.env.RAZORPAY_KEY_TEST_SECRET || "").trim()
 const razorpayProviders = razorpayKeyId && razorpayKeySecret
@@ -114,6 +141,12 @@ module.exports = defineConfig({
       resolve: "@medusajs/medusa/payment",
       options: {
         providers: razorpayProviders,
+      },
+    },
+    {
+      resolve: "@medusajs/medusa/notification",
+      options: {
+        providers: notificationProviders,
       },
     },
     ...redisModules,

@@ -7,6 +7,10 @@ import { z } from "@medusajs/framework/zod"
 import createVendorWorkflow, {
   CreateVendorWorkflowInput,
 } from "../../workflows/marketplace/create-vendor"
+import {
+  sendAdminVendorApplicationEmail,
+  sendVendorApplicationEmail,
+} from "../../lib/transactional-email"
 
 export const PostVendorCreateSchema = z.strictObject({
   name: z.string().trim().min(2).max(80),
@@ -62,8 +66,21 @@ export const POST = async (
       authIdentityId: req.auth_context.auth_identity_id,
     } as CreateVendorWorkflowInput,
   })
+  const emailNotifications = await Promise.all([
+    sendVendorApplicationEmail(req.scope, {
+      email: vendorData.admin.email,
+      name: vendorData.name,
+      vendorId: result.vendor.id,
+    }),
+    sendAdminVendorApplicationEmail(req.scope, {
+      vendorId: result.vendor.id,
+      vendorName: vendorData.name,
+      sellerEmail: vendorData.admin.email,
+    }),
+  ])
 
   res.status(201).json({
     vendor: result.vendor,
+    email_notifications: emailNotifications,
   })
 }

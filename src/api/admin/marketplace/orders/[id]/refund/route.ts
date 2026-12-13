@@ -3,6 +3,7 @@ import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/util
 import { updateOrderWorkflow } from "@medusajs/medusa/core-flows"
 import { z } from "@medusajs/framework/zod"
 import Razorpay from "razorpay"
+import { sendCustomerRefundEmail } from "../../../../../../lib/transactional-email"
 import { SELLER_LEDGER_MODULE } from "../../../../../../modules/seller-ledger"
 import SellerLedgerModuleService from "../../../../../../modules/seller-ledger/service"
 
@@ -32,7 +33,7 @@ export const POST = async (req: AuthenticatedMedusaRequest, res: MedusaResponse)
   const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
   const { data } = await query.graph({
     entity: "order",
-    fields: ["id", "metadata", "currency_code"],
+    fields: ["id", "metadata", "currency_code", "email"],
     filters: { id: orderId },
   })
   const order = data?.[0]
@@ -113,6 +114,14 @@ export const POST = async (req: AuthenticatedMedusaRequest, res: MedusaResponse)
       },
     },
   })
+  if (typeof order.email === "string" && order.email) {
+    await sendCustomerRefundEmail(req.scope, {
+      email: order.email,
+      orderId,
+      amount,
+      refundId: razorpayRefundId,
+    })
+  }
 
   res.status(201).json({
     replay: false,
