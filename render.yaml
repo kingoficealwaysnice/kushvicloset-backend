@@ -9,7 +9,11 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      - key: MEDUSA_WORKER_MODE
+        value: server
       - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
         sync: false
       - key: JWT_SECRET
         generateValue: true
@@ -29,3 +33,73 @@ services:
         sync: false
       - key: ADMIN_NOTIFICATION_EMAIL
         sync: false
+  - type: worker
+    name: kushvi-medusa-worker
+    runtime: node
+    plan: 0.5c-512mb
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: cd .medusa/server && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MEDUSA_WORKER_MODE
+        value: worker
+      - key: DISABLE_MEDUSA_ADMIN
+        value: "true"
+      - key: DATABASE_URL
+        fromService:
+          type: web
+          name: kushvi-medusa-backend
+          envVarKey: DATABASE_URL
+      - key: REDIS_URL
+        sync: false
+      - key: JWT_SECRET
+        fromService:
+          type: web
+          name: kushvi-medusa-backend
+          envVarKey: JWT_SECRET
+      - key: COOKIE_SECRET
+        fromService:
+          type: web
+          name: kushvi-medusa-backend
+          envVarKey: COOKIE_SECRET
+      - key: STORE_CORS
+        fromService:
+          type: web
+          name: kushvi-medusa-backend
+          envVarKey: STORE_CORS
+      - key: ADMIN_CORS
+        fromService:
+          type: web
+          name: kushvi-medusa-backend
+          envVarKey: ADMIN_CORS
+      - key: AUTH_CORS
+        fromService:
+          type: web
+          name: kushvi-medusa-backend
+          envVarKey: AUTH_CORS
+      - key: STOREFRONT_URL
+        fromService:
+          type: web
+          name: kushvi-medusa-backend
+          envVarKey: STOREFRONT_URL
+      - key: RESEND_API_KEY
+        fromService:
+          type: web
+          name: kushvi-medusa-backend
+          envVarKey: RESEND_API_KEY
+      - key: RESEND_FROM_EMAIL
+        fromService:
+          type: web
+          name: kushvi-medusa-backend
+          envVarKey: RESEND_FROM_EMAIL
+      - key: ADMIN_NOTIFICATION_EMAIL
+        fromService:
+          type: web
+          name: kushvi-medusa-backend
+          envVarKey: ADMIN_NOTIFICATION_EMAIL
+  - type: keyvalue
+    name: kushvi-medusa-redis
+    plan: 256mb
+    persistenceMode: journal-snapshot
+    ipAllowList: []
