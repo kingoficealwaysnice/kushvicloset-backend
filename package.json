@@ -30,7 +30,7 @@
     "@medusajs/framework": "2.18.0",
     "@medusajs/medusa": "2.18.0",
     "@supabase/ssr": "^0.12.7",
-    "@supabase/supabase-js": "^2.120.0",
+    "@supabase/supabase-js": "^2.121.0",
     "razorpay": "^2.9.8"
   },
   "devDependencies": {
