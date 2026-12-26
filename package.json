@@ -25,16 +25,16 @@
     "test:security": "node --experimental-strip-types --test src/security/marketplace-api.test.ts"
   },
   "dependencies": {
-    "@medusajs/admin-sdk": "2.18.0",
-    "@medusajs/cli": "2.18.0",
-    "@medusajs/framework": "2.18.0",
-    "@medusajs/medusa": "2.18.0",
+    "@medusajs/admin-sdk": "2.25.5",
+    "@medusajs/cli": "2.25.5",
+    "@medusajs/framework": "2.25.5",
+    "@medusajs/medusa": "2.25.5",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
     "razorpay": "^2.9.8"
   },
   "devDependencies": {
-    "@medusajs/test-utils": "2.18.0",
+    "@medusajs/test-utils": "2.25.5",
     "@swc/core": "^1.7.28",
     "@swc/jest": "^0.2.36",
     "@types/jest": "^29.5.13",
